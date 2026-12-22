@@ -54,6 +54,19 @@ app.register_blueprint(admin_api.bp)
 app.register_blueprint(web.bp)
 
 
+@app.after_request
+def tambah_cors(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Methods"] = (
+        "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+    )
+    response.headers["Access-Control-Allow-Headers"] = (
+        "Authorization, Content-Type, X-API-Key"
+    )
+    response.headers["Access-Control-Max-Age"] = "86400"
+    return response
+
+
 @app.get("/api/health")
 def health():
     """Endpoint paling sederhana untuk cek apakah server hidup (tanpa auth)."""
